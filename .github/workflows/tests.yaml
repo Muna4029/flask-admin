@@ -2,7 +2,7 @@ name: Tests
 on: push
 jobs:
   tests:
-    name: ${{ matrix.tox == 'normal' && format('py{0}', matrix.python) ||
+    name: ${{ matrix.tox == 'normal' && format('py{0}', matrix.python) || 
       matrix.tox }}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
@@ -67,9 +67,9 @@ jobs:
     - name: Set up PostgreSQL hstore module
       env:
         PGPASSWORD: postgres
-      run: psql -U postgres -h localhost -c 'CREATE EXTENSION hstore;'
+      run: psql -U postgres -h localhost -c 'CREATE EXTENSION hstore;' 
         flask_admin_test
-    - run: uv run --locked tox run -e ${{ matrix.tox == 'normal' &&
+    - run: uv run --locked tox run -e ${{ matrix.tox == 'normal' && 
         format('py{0}', matrix.python) || matrix.tox }}
   not_tests:
     name: ${{ matrix.tox }}
